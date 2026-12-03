@@ -246,5 +246,83 @@
         | Built with HTML & CSS
     </footer>
 
+<script>
+const translations = [
+    ["Über mich", "About me", "À propos de moi"],
+    ["Skills", "Skills", "Compétences"],
+    ["Projekte", "Projects", "Projets"],
+    ["Studium", "Education", "Formation"],
+    ["Kontakt", "Contact", "Contact"],
+    ["HELLO WORLD!", "HELLO WORLD!", "BONJOUR LE MONDE !", "HALLO WELT!"],
+    ["Computer Science Student", "Computer Science Student", "Étudiant en informatique", "Informatikstudent"],
+    ["Software Development | Artificial Intelligence", "Software Development | Artificial Intelligence", "Développement logiciel | Intelligence artificielle", "Softwareentwicklung | Künstliche Intelligenz"],
+    ["Hochschule Worms · Deutschland", "Hochschule Worms · Germany", "Hochschule Worms · Allemagne"],
+    ["Meine Projekte", "My Projects", "Mes projets"],
+    ["Lebenslauf herunterladen (PDF)", "Download CV (PDF)", "Télécharger mon CV (PDF)"],
+    ["01. Über mich", "01. About me", "01. À propos de moi"],
+    [
+        "Ich bin Informatikstudent an der Hochschule Worms und interessiere mich für Softwareentwicklung, künstliche Intelligenz und moderne Technologien.",
+        "I am a computer science student at Hochschule Worms, interested in software development, artificial intelligence and modern technologies.",
+        "Je suis étudiant en informatique à la Hochschule Worms, passionné par le développement logiciel, l'intelligence artificielle et les technologies modernes."
+    ],
+    [
+        "Mein Ziel ist es, meine theoretischen Kenntnisse durch praktische Projekte zu vertiefen und innovative Softwarelösungen zu entwickeln.",
+        "My goal is to deepen my theoretical knowledge through practical projects and develop innovative software solutions.",
+        "Mon objectif est d'approfondir mes connaissances théoriques à travers des projets pratiques et de développer des solutions logicielles innovantes."
+    ],
+    ["02. Technische Kenntnisse", "02. Technical Skills", "02. Compétences techniques"],
+    ["03. Meine Projekte", "03. My Projects", "03. Mes projets"],
+    ["Eine C++-Anwendung zur Verwaltung von Studentendaten.", "A C++ application for managing student records.", "Une application C++ de gestion des données étudiantes."],
+    ["C++ | Programmierung", "C++ | Programming", "C++ | Programmation"],
+    ["Quellcode ansehen", "View Source Code", "Voir le code source"],
+    ["Personal Portfolio", "Personal Portfolio", "Portfolio personnel", "Persönliches Portfolio"],
+    ["Meine persönliche Website zur Präsentation meiner technischen Fähigkeiten und Projekte.", "My personal website showcasing my technical skills and projects.", "Mon site personnel présentant mes compétences techniques et mes projets."],
+    ["04. Studium", "04. Education", "04. Formation"],
+    ["Informatikstudium", "Computer Science Studies", "Études en informatique"],
+    ["Deutschland", "Germany", "Allemagne"],
+    ["05. Kontakt", "05. Contact", "05. Contact"],
+    ["Ich freue mich über einen Austausch zu Softwareprojekten und beruflichen Möglichkeiten.", "I welcome discussions about software projects and career opportunities.", "Je suis ouvert aux échanges sur les projets informatiques et les opportunités professionnelles."],
+    ["GitHub Profil", "GitHub Profile", "Profil GitHub"]
+];
+
+const dictionary = new Map(
+    translations.map(row => [row[0], row])
+);
+
+const walker = document.createTreeWalker(
+    document.body,
+    NodeFilter.SHOW_TEXT
+);
+
+const items = [];
+let node;
+
+while (node = walker.nextNode()) {
+    if (node.parentElement.closest("script, style")) continue;
+
+    const key = node.nodeValue.trim().replace(/\s+/g, " ");
+
+    if (dictionary.has(key)) {
+        items.push({
+            node: node,
+            row: dictionary.get(key)
+        });
+    }
+}
+
+function changeLanguage(lang) {
+    items.forEach(item => {
+        item.node.nodeValue =
+            lang === "en" ? item.row[1] :
+            lang === "fr" ? item.row[2] :
+            item.row[3] || item.row[0];
+    });
+
+    document.documentElement.lang = lang;
+}
+
+changeLanguage("de");
+</script>
+
 </body>
 </html>
